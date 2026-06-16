@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6dde6" />
+  <title>Site único e especial</title>
+
+  <!-- Fontes: serifa elegante (Cormorant Garamond + Lora) e uma fonte de "letra à mão" (Caveat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<!--
+  A classe "pre-open" trava a rolagem da página até a Mariana abrir o envelope.
+  É removida pelo JavaScript assim que o envelope é tocado/clicado.
+-->
+<body class="pre-open">
+
+  <!-- ============================================================
+       FUNDO DECORATIVO
+       Camada fixa, atrás de tudo: manchas florais desfocadas que
+       dão profundidade e sensação "premium" ao fundo da página.
+  ============================================================ -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="bloom bloom-1"></span>
+    <span class="bloom bloom-2"></span>
+    <span class="bloom bloom-3"></span>
+    <span class="bloom bloom-4"></span>
+    <span class="bloom bloom-5"></span>
+  </div>
+
+  <!-- ============================================================
+       PÉTALAS CAINDO
+       Camada fixa por cima de tudo (mas "pointer-events: none",
+       então não bloqueia cliques). O JavaScript cria e remove as
+       pétalas continuamente.
+  ============================================================ -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       BOTÃO DE MÚSICA
+       Discreto, fixo no canto da tela. Estrutura de áudio pronta
+       para receber um MP3 (veja instruções em script.js).
+  ============================================================ -->
+  <div class="music-control">
+    <button type="button" class="music-btn" id="musicBtn" aria-pressed="false">
+      <span class="music-icon" aria-hidden="true">🎵</span>
+      <span class="music-label">Música</span>
+    </button>
+    <audio id="bgAudio" loop preload="none"></audio>
+  </div>
+
+  <!-- ============================================================
+       TELA INICIAL — ENVELOPE
+  ============================================================ -->
+  <header class="hero" id="hero">
+
+    <!-- Pequeno buquê decorativo atrás do envelope (gerado via JS) -->
+    <div class="hero-bouquet" id="heroBouquet" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <h1 class="greeting">
+        Oiii Maryy <span class="emoji-float" aria-hidden="true">🌸</span>
+      </h1>
+
+      <!-- Envelope: clicável / acessível via teclado -->
+      <div class="envelope-scene">
+        <div
+          class="envelope"
+          id="envelope"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir a carta"
+        >
+          <span class="envelope__body" aria-hidden="true"></span>
+
+          <!-- Carta branca escondida dentro do envelope -->
+          <span class="envelope__letter" id="envelopeLetter" aria-hidden="true">
+            <span class="envelope__letter-name">Mary</span>
+            <span class="envelope__letter-line"></span>
+            <span class="envelope__letter-line short"></span>
+          </span>
+
+          <!-- "Bolso" frontal que esconde a carta enquanto fechado -->
+          <span class="envelope__pocket" aria-hidden="true"></span>
+
+          <!-- Aba superior do envelope -->
+          <span class="envelope__flap" id="envelopeFlap" aria-hidden="true"></span>
+
+          <!-- Selo / coraçãozinho discreto -->
+          <span class="envelope__seal" aria-hidden="true">
+            <span class="seal-heart"></span>
+          </span>
+        </div>
+      </div>
+
+      <p class="subtitle">Preparei algo especial só para você</p>
+
+      <p class="hint" id="hint">toque no envelope para abrir</p>
+    </div>
+
+    <!-- Indicador de rolagem, aparece somente depois do envelope abrir -->
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <span class="scroll-cue__line"></span>
+      <span class="scroll-cue__dot"></span>
+    </div>
+  </header>
+
+  <!-- Capa de transicao: cobre a tela enquanto a pagina "troca"
+       do envelope para a carta aberta (ver script.js) -->
+  <div class="page-cover" id="pageCover" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       A CARTA
+       Folha de papel "infinita" que continua saindo do envelope
+       conforme a página é rolada. O conteúdo é injetado pelo
+       JavaScript a partir da variável cartaTexto.
+  ============================================================ -->
+  <main class="letter-wrap" id="letterWrap">
+    <article class="letter-paper">
+      <span class="letter-paper__fold" aria-hidden="true"></span>
+      <div class="letter-content" id="letterContent" tabindex="-1">
+        <!-- Parágrafos e decorações inseridos automaticamente pelo script.js -->
+      </div>
+    </article>
+  </main>
+
+  <!-- ============================================================
+       FINAL
+       As flores se aproximam, as pétalas diminuem e a mensagem
+       final aparece.
+  ============================================================ -->
+  <section class="final" id="final">
+    <div class="final-bouquet" id="finalBouquet" aria-hidden="true"></div>
+    <div class="final-content">
+      <p class="final-message">
+        Obrigado por dedicar um tempinho<br />
+        para ler tudo isso <span aria-hidden="true">🌷</span>
+      </p>
+      <p class="final-signature">Com carinho, Lucas</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
